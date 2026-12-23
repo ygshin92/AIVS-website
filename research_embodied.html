@@ -3,182 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AIVS Lab research on vision-language-action models, efficient robotic inference, and multisensory physical AI." />
+  <meta name="description" content="We develop intelligent robotic systems that connect perception, language, reasoning and action, with research on efficient vision-language-action inference, multisensory intelligence and robotic foundation models." />
   <title>Physical AI &amp; Robotics | AIVS Lab</title>
   <link rel="stylesheet" href="assets/css/style.css" />
+
   <style>
-    /* Research detail page styles. Shared header and footer use style.css. */
     .research-detail {
-      --detail-accent: var(--creamson-2, #880000);
-      --detail-line: var(--border, rgba(136, 0, 0, .18));
-      padding: 30px 0 48px;
+      --rd-accent: var(--creamson-2, #880000);
+      --rd-muted: var(--muted, #5a5a5a);
+      --rd-line: #e3dfdd;
+      padding: 30px 0 56px;
     }
+    .research-detail a:focus-visible { outline: 2px solid var(--rd-accent); outline-offset: 3px; }
     .research-detail .back-link {
-      display: inline-block;
-      margin: 0 0 22px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--detail-accent);
-      text-decoration: none;
+      display: inline-block; margin-bottom: 20px; color: var(--rd-accent);
+      font-size: 14px; font-weight: 750; text-decoration: none;
     }
     .research-detail .back-link:hover { text-decoration: underline; }
     .research-detail .research-intro h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.2;
-      font-weight: 900;
+      margin: 0 0 10px; font-size: clamp(30px, 4vw, 42px); line-height: 1.16;
+      letter-spacing: -.025em; font-weight: 880;
     }
     .research-detail .research-intro p {
-      max-width: 790px;
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.65;
-      color: var(--muted, #5a5a5a);
+      margin: 0; color: var(--rd-muted); line-height: 1.65;
+      max-width: 850px; font-size: 17px;
     }
+    .research-detail .topic-nav {
+      display: flex; flex-wrap: wrap; gap: 7px 20px; margin: 26px 0 0;
+      padding: 12px 0; border-top: 1px solid var(--rd-line);
+      border-bottom: 1px solid var(--rd-line);
+    }
+    .research-detail .topic-nav a {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: var(--rd-accent); font-size: 14px; font-weight: 720; text-decoration: none;
+    }
+    .research-detail .topic-nav a:hover { text-decoration: underline; }
+    .research-detail .topic-nav a::after { content: '↓'; font-weight: 500; }
     .research-detail .research-topic {
-      padding: 28px 0;
-      border-top: 1px solid var(--detail-line);
-      margin-top: 0;
+      padding: 34px 0 36px; border-bottom: 1px solid var(--rd-line);
+      scroll-margin-top: 130px;
     }
-    .research-detail .research-topic:first-of-type { margin-top: 28px; }
+    .research-detail .research-topic:last-child { border-bottom: 0; padding-bottom: 0; }
     .research-detail .research-topic h2 {
-      margin: 0 0 14px;
-      font-size: clamp(21px, 2.5vw, 25px);
-      line-height: 1.3;
-      font-weight: 800;
+      margin: 0 0 15px; font-size: clamp(23px, 2.55vw, 30px);
+      font-weight: 820; letter-spacing: -.02em; line-height: 1.25;
     }
-    .research-detail .topic-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 48%) minmax(0, 1fr);
-      gap: 26px;
-      align-items: start;
+    .research-detail .topic-intro {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 20px 32px; align-items: start; margin-bottom: 22px;
     }
-    .research-detail .topic-content { min-width: 0; }
-    .research-detail .topic-content > p {
-      margin: 0 0 14px;
-      font-size: 16px;
-      line-height: 1.65;
+    .research-detail .topic-intro.solo { display: block; max-width: 870px; }
+    .research-detail .topic-summary p {
+      margin: 0; max-width: 780px; font-size: 16px; line-height: 1.68;
     }
-    .research-detail figure { margin: 0; min-width: 0; }
-    .research-detail .figure-link {
-      display: block;
-      border: 1px solid rgba(0, 0, 0, .10);
-      border-radius: 7px;
-      overflow: hidden;
-      padding: 7px;
-      background: #fff;
+    .research-detail .topic-summary p + p { margin-top: 9px; }
+    .research-detail .topic-related {
+      border-left: 3px solid var(--rd-accent); padding: 1px 0 1px 17px; min-width: 0;
     }
-    .research-detail .figure-link:hover { border-color: var(--detail-accent); }
-    .research-detail figure img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
+    .research-detail .related-heading {
+      margin: 0 0 6px; font-size: 13px; font-weight: 780; color: var(--rd-accent);
     }
-    .research-detail figcaption {
-      color: var(--muted, #5a5a5a);
-      font-size: 13px;
-      line-height: 1.45;
-      margin-top: 7px;
+    .research-detail .work + .work {
+      padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--rd-line);
     }
-    .research-detail .related-work { margin-top: 19px; }
-    .research-detail .related-work h3 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      font-weight: 850;
-      color: var(--detail-accent);
-    }
-    .research-detail .work {
-      padding: 10px 0;
-      border-top: 1px solid rgba(0, 0, 0, .09);
-    }
-    .research-detail .work:last-child { padding-bottom: 0; }
-    .research-detail .work-title {
-      font-size: 15px;
-      line-height: 1.4;
-      font-weight: 750;
-      margin: 0 0 3px;
-    }
-    .research-detail .work-venue {
-      margin: 0 0 8px;
-      color: var(--muted, #5a5a5a);
-      font-size: 13px;
-    }
+    .research-detail .work-title { margin: 0 0 4px; font-size: 15px; font-weight: 740; line-height: 1.4; }
+    .research-detail .work-venue { margin: 0 0 8px; font-size: 13px; line-height: 1.4; color: var(--rd-muted); }
     .research-detail .work-links { display: flex; flex-wrap: wrap; gap: 7px; }
     .research-detail .research-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 32px;
-      padding: 4px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--detail-accent);
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--detail-accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 32px; padding: 4px 10px; border: 1px solid var(--rd-accent);
+      border-radius: 5px; color: var(--rd-accent); background: #fff;
+      font-size: 13px; font-weight: 740; line-height: 1.4; text-decoration: none;
+    }
+    .research-detail .research-link:hover { background: var(--rd-accent); color: #fff; }
+    .research-detail figure { margin: 0; min-width: 0; }
+    .research-detail .main-figure {
+      padding: 14px; background: #fff; border: 1px solid var(--rd-line); border-radius: 9px;
+    }
+    .research-detail .figure-link {
+      display: block; width: 100%; cursor: zoom-in; text-decoration: none;
+    }
+    .research-detail .main-figure img {
+      width: 100%; height: auto; display: block; object-fit: contain;
+    }
+    .research-detail .main-figure figcaption {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 7px 20px;
+      margin: 11px 0 0; padding-top: 10px; border-top: 1px solid #eeebea;
+      color: var(--rd-muted); font-size: 13px; line-height: 1.55;
+    }
+    .research-detail .figure-open {
+      flex: 0 0 auto; color: var(--rd-accent); font-weight: 680; text-decoration: none;
+    }
+    .research-detail .figure-open:hover { text-decoration: underline; }
+    .research-detail .demo-block {
+      margin-top: 22px; padding: 17px 19px 20px; background: #f7f6f5;
+      border: 1px solid #ede9e7; border-radius: 9px;
+    }
+    .research-detail .demo-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 5px 15px; margin-bottom: 13px;
+    }
+    .research-detail .demo-header h3 { margin: 0; font-size: 17px; font-weight: 780; line-height: 1.35; }
+    .research-detail .demo-meta { margin: 0; font-size: 12px; color: var(--rd-muted); }
+    .research-detail .demo-video {
+      width: 100%; max-width: 900px; margin: 0 auto; display: block;
+      height: auto; object-fit: contain; border-radius: 7px; background: #141820;
+    }
+    .research-detail .demo-video.tall { max-width: 705px; }
+    .research-detail .demo-video.wide { max-width: 100%; }
+    .research-detail .demo-block figcaption {
+      max-width: 900px; margin: 10px auto 0; color: var(--rd-muted);
+      font-size: 13px; line-height: 1.55;
+    }
+    @media (max-width: 560px) {
+      .research-detail::before { background-image: none; }
+    }
+    @media (max-width: 760px) {
+      .research-detail { padding: 20px 0 32px; }
+      .research-detail .back-link { margin-bottom: 15px; }
+      .research-detail .research-intro p { font-size: 16px; }
+      .research-detail .topic-nav { margin-top: 19px; gap: 8px 16px; }
+      .research-detail .research-topic { padding: 24px 0; scroll-margin-top: 160px; }
+      .research-detail .topic-intro { grid-template-columns: minmax(0, 1fr); gap: 15px; margin-bottom: 16px; }
+      .research-detail .main-figure { padding: 7px; }
+      .research-detail .main-figure figcaption { flex-wrap: wrap; padding: 8px 3px 2px; }
+      .research-detail .demo-block { padding: 11px; margin-top: 15px; }
+      .research-detail .demo-header { margin-bottom: 8px; }
+    }
+
+    .research-detail .method-details {
+      margin-top: 14px;
+      border: 1px solid var(--rd-line);
+      border-radius: 7px;
       background: #fff;
     }
-    .research-detail .research-link:hover { color: #fff; background: var(--detail-accent); }
-    .research-detail .research-link:focus-visible,
-    .research-detail .figure-link:focus-visible,
-    .research-detail .back-link:focus-visible {
-      outline: 2px solid var(--detail-accent);
-      outline-offset: 3px;
+    .research-detail .method-details summary {
+      padding: 11px 14px;
+      color: var(--rd-accent);
+      font-size: 14px;
+      font-weight: 740;
+      cursor: pointer;
     }
-    .research-detail .demo-row {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      align-items: start;
+    .research-detail .method-details[open] summary { border-bottom: 1px solid var(--rd-line); }
+    .research-detail .method-details .main-figure { border: 0; border-radius: 0; }
+    .research-detail .demo-pair {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+      align-items: stretch;
     }
-    .research-detail .demo-heading {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 9px;
-    }
-    .research-detail .demo-row > figure,
-    .research-detail .demo-single {
-      min-width: 0;
-    }
-    .research-detail .demo-player {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      background: #f3f3f3;
-      border-radius: 7px;
-      border: 1px solid rgba(0, 0, 0, .10);
-      overflow: hidden;
-      object-fit: contain;
-    }
-    .research-detail .demo-player img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .research-detail .demo-single { margin-top: 18px; }
-    .research-detail .demo-explainer {
-      padding-top: 26px;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--muted, #5a5a5a);
-    }
-    .research-detail .demo-explainer p { margin: 0; }
-    .research-detail .demo-note {
-      margin: 12px 0 0;
-      font-size: 12px;
-      color: var(--muted, #5a5a5a);
-    }
-    @media (max-width: 720px) {
-      .research-detail { padding: 22px 0 32px; }
-      .research-detail .back-link { margin-bottom: 18px; }
-      .research-detail .research-intro p { font-size: 16px; }
-      .research-detail .research-topic { padding: 22px 0; }
-      .research-detail .topic-grid,
-      .research-detail .demo-row { grid-template-columns: 1fr; gap: 15px; }
-      .research-detail .demo-row { margin-top: 19px; }
-      .research-detail .demo-explainer { padding-top: 0; }
+    .research-detail .demo-pair > .demo-block { min-width: 0; }
+    @media (max-width: 760px) {
+      .research-detail .demo-pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
     }
   </style>
 </head>
@@ -202,138 +176,131 @@
 
   <main class="container research-detail">
     <a class="back-link" href="research.html">&larr; Back to Research</a>
-
     <div class="research-intro">
       <h1>Physical AI &amp; Robotics</h1>
-      <p>We develop intelligent robotic systems that connect perception, language, reasoning, and action. Our research focuses on foundational vision-language-action models, efficient inference, and multisensory learning for reliable manipulation in real-world environments.</p>
+      <p>We develop intelligent robotic systems that connect perception, language, reasoning and action, with research on efficient vision-language-action inference, multisensory intelligence and robotic foundation models.</p>
+      <nav class="topic-nav" aria-label="Research topics">
+        <a href="#efficient-vla">Efficient VLA</a>
+        <a href="#multisensory-vla">Multisensory Robotics &amp; VTLA</a>
+        <a href="#vla-foundation">VLA Foundation Models</a>
+      </nav>
     </div>
 
-    <!-- 1. VLA foundation models. Reuse the existing lab website illustration. -->
-    <section class="research-topic" id="vla-foundation">
-      <h2>VLA Foundation Models</h2>
-      <div class="topic-grid">
-        <figure>
-          <a class="figure-link" href="assets/img/research/Embodided_AI_260220.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size VLA research overview">
-            <img src="assets/img/research/Embodided_AI_260220.png" width="1074" height="444" alt="Vision-language representation, planning and action prediction with robotic manipulation examples." />
-          </a>
-          <figcaption>Vision-language representation, reasoning, and action prediction for robot manipulation.</figcaption>
-        </figure>
-        <div class="topic-content">
-          <p>We investigate foundation-model architectures that map visual observations and natural-language instructions to robot actions. Our goal is to improve the integration of perception, reasoning, and control so that robots can generalize to diverse tasks and environments.</p>
-          <p>Our research includes policy learning, task-conditioned manipulation, and the adaptation of pretrained vision-language models to physical interaction.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Efficient VLA inference. Presentation slides 15 and 16. -->
     <section class="research-topic" id="efficient-vla">
       <h2>Efficient VLA Inference</h2>
-      <div class="topic-grid">
-        <figure>
-          <a class="figure-link" href="assets/img/research/robotics/token_pruning.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size visual-token pruning illustration">
-            <img src="assets/img/research/robotics/token_pruning.jpg" alt="Illustration comparing processing all visual tokens with selecting a subset relevant to the robotic task." loading="lazy" />
-          </a>
-          <figcaption>Dense visual-token processing (top) and task-aware token selection (bottom). Conceptual illustration.</figcaption>
-        </figure>
-
-        <div class="topic-content">
-          <p>We design efficient VLA methods that reduce redundant visual computation while retaining evidence relevant to the instruction and the current task. In particular, we study training-free token pruning, adaptive relevance and diversity or representativeness criteria, and compatibility with efficient attention implementations.</p>
-
-          <div class="related-work">
-            <h3>Selected Publications</h3>
+      <div class="topic-intro">
+        <div class="topic-summary"><p>We develop efficient Vision–Language–Action (VLA) models that retain task-relevant visual information while reducing redundant computation. Our work explores instruction-aware token selection, training-free pruning and efficient attention-compatible inference.</p><p>SIFT-VLA selects a compact visual-token subset using relevance and diversity without relying on attention maps.</p></div>
+        <aside class="topic-related" aria-label="Selected publications">
+            <p class="related-heading">Selected publications</p>
             <div class="work">
-              <p class="work-title">SIFT-VLA: Attention-Map-Free Relevance–Diversity Pruning for FlashAttention-Compatible Vision-Language-Action Inference</p>
+              <p class="work-title">SIFT-VLA: Attention-Map-Free Relevance-Diversity Pruning for FlashAttention-Compatible Vision-Language-Action Inference</p>
               <p class="work-venue">arXiv preprint, 2026</p>
-              <div class="work-links">
-                <a class="research-link" href="https://arxiv.org/abs/2612.23894" target="_blank" rel="noopener noreferrer">Paper</a>
-                <a class="research-link" href="https://github.com/KU-AIVS/SIFT-VLA" target="_blank" rel="noopener noreferrer">Code</a>
-              </div>
-            </div>
-            <div class="work">
+              <div class="work-links"><a class="research-link" href="https://arxiv.org/abs/2612.23894" target="_blank" rel="noopener noreferrer">Paper</a> <a class="research-link" href="https://github.com/KU-AIVS/SIFT-VLA" target="_blank" rel="noopener noreferrer">Code</a></div>
+            </div><div class="work">
               <p class="work-title">IWC-VLA: Instruction-Weighted Representativeness-Based Visual Token Pruning</p>
-              <p class="work-venue">CEIC 2026 &middot; Outstanding Paper Award</p>
-              <div class="work-links">
-                <a class="research-link" href="publications.html">Publications</a>
-                <a class="research-link" href="https://www.m-i.kr/news/articleView.html?idxno=2034207" target="_blank" rel="noopener noreferrer">Award News</a>
-              </div>
+              <p class="work-venue">CEIC 2026 · Outstanding Paper Award</p>
+              <div class="work-links"><a class="research-link" href="publications.html">Publications</a> <a class="research-link" href="https://www.m-i.kr/news/articleView.html?idxno=2034207" target="_blank" rel="noopener noreferrer">Award News</a></div>
             </div>
-          </div>
-        </div>
+          </aside>
       </div>
-
-      <div class="demo-row">
-        <figure>
-          <h3 class="demo-heading">SIFT-VLA Robot Demonstration</h3>
-          <video class="demo-player" controls playsinline preload="none"
-                 poster="assets/img/research/robotics/sift_vla_poster.jpg"
-                 aria-label="SIFT-VLA robot manipulation demonstration at 50 percent visual-token retention">
-            <source src="assets/img/research/robotics/sift_vla_demo.mp4" type="video/mp4" />
-            <a href="assets/img/research/robotics/sift_vla_demo.mp4">View demonstration video</a>
-          </video>
-          <figcaption>Real robot demonstration from the laboratory presentation. The source video is shown at its original playback speed.</figcaption>
-        </figure>
-        <div class="demo-explainer">
-          <p>The accompanying token visualization highlights the retained image regions during robot manipulation using SIFT-VLA. The demonstration uses a 50% visual-token retention setting, as indicated in the source video.</p>
+      <figure class="main-figure">
+        <a class="figure-link" href="assets/img/research/robotics/workflow_token_pruning.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size research figure">
+          <img src="assets/img/research/robotics/workflow_token_pruning.png" width="2430" height="1042" alt="Comparison of original VLA computation and token-pruned inference, from image acquisition and visual encoding to policy and robot action execution." loading="eager" decoding="async" />
+        </a>
+        <figcaption>
+          <span>Research overview: standard visual-token processing versus task-aware token selection and pruning.</span>
+          <a class="figure-open" href="assets/img/research/robotics/workflow_token_pruning.png" target="_blank" rel="noopener noreferrer">Full-size figure ↗</a>
+        </figcaption>
+      </figure>
+      <details class="method-details"><summary>View SIFT-VLA method figure (paper)</summary><figure class="main-figure">
+        <a class="figure-link" href="assets/img/code/sift_vla.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size research figure">
+          <img src="assets/img/code/sift_vla.png" width="1501" height="593" alt="SIFT-VLA method figure showing relevance and diversity scoring, iterative token subset selection, and the selected tokens entering the VLA action decoder." loading="lazy" decoding="async" />
+        </a>
+        <figcaption>
+          <span>SIFT-VLA method figure from the 2026 preprint: attention-map-free relevance–diversity token selection.</span>
+          <a class="figure-open" href="assets/img/code/sift_vla.png" target="_blank" rel="noopener noreferrer">Full-size figure ↗</a>
+        </figcaption>
+      </figure></details><figure class="demo-block">
+        <div class="demo-header">
+          <h3>SIFT-VLA real-robot manipulation</h3>
+          <span class="demo-meta">1280 × 720 · 12 sec</span>
         </div>
-      </div>
+        <video class="demo-video " width="1280" height="720" controls playsinline preload="none"
+               poster="assets/img/research/robotics/sift_vla_robot_hd.jpg" aria-label="SIFT-VLA real-robot manipulation">
+          <source src="assets/img/research/robotics/sift_vla_robot_hd.mp4" type="video/mp4" />
+          <a href="assets/img/research/robotics/sift_vla_robot_hd.mp4">View demonstration video</a>
+        </video>
+        <figcaption>Laboratory robot demonstration with 50% visual-token retention. The selected-token visualization is shown alongside the robot. Source playback is marked ×2; this clip is not an inference-latency measurement.</figcaption>
+      </figure>
     </section>
 
-    <!-- 3. Multisensory robotics and VTLA. Presentation slides 17 and 18. -->
     <section class="research-topic" id="multisensory-vla">
       <h2>Multisensory Robotics &amp; VTLA</h2>
-      <div class="topic-grid">
-        <figure>
-          <a class="figure-link" href="assets/img/research/robotics/multisensory_vla.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size multisensory VLA research concept">
-            <img src="assets/img/research/robotics/multisensory_vla.jpg" alt="Research concept contrasting vision-only robot policies with integration of visual, tactile and olfactory observations." loading="lazy" />
-          </a>
-          <figcaption>Research concept: object-state-aware manipulation with visual, tactile, and olfactory observations.</figcaption>
-        </figure>
-        <div class="topic-content">
-          <p>We explore multisensory robot learning beyond vision-only policies. By combining visual observations with tactile and olfactory information, we aim to improve object-state understanding and task-aware manipulation when visual appearance alone is insufficient.</p>
-          <p>We also pursue Vision–Tactile–Language–Action (VTLA) technologies, including reliable tactile-data foundations for learning contact-aware robotic policies.</p>
-
-          <div class="related-work">
-            <h3>Related Publication</h3>
+      <div class="topic-intro">
+        <div class="topic-summary"><p>We integrate visual, tactile and olfactory observations with language-conditioned robot policies to infer object states and improve contact-aware manipulation. Our research explores multisensory VLA models for tasks where visual appearance alone may not reveal texture, contact conditions or freshness.</p><p>We also investigate Vision–Tactile–Language–Action (VTLA) technologies, including tactile data foundations for learning contact-aware policies.</p></div>
+        <aside class="topic-related" aria-label="Related publication and project">
+            <p class="related-heading">Related publication and project</p>
             <div class="work">
               <p class="work-title">Multisensory Convergence Vision-Language-Action (VLA) Model for Real-World Social Robotic Control</p>
               <p class="work-venue">JCCI 2026</p>
-              <div class="work-links">
-                <a class="research-link" href="https://d2j16w31g89z0j.cloudfront.net/site/jcci2026/presentation/REG5-1.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
-              </div>
+              <div class="work-links"><a class="research-link" href="https://d2j16w31g89z0j.cloudfront.net/site/jcci2026/presentation/REG5-1.pdf" target="_blank" rel="noopener noreferrer">Paper</a></div>
+            </div><div class="work">
+              <p class="work-title">Robotic Hand Tactile Data Collection, Labeling, and Quality Assurance</p>
+              <p class="work-venue">ETRI · Ongoing research service contract</p>
+              <div class="work-links"><a class="research-link" href="projects.html">Projects</a></div>
             </div>
-          </div>
-          <div class="related-work">
-            <h3>Related Project</h3>
-            <div class="work">
-              <p class="work-title">VTLA-related research with ETRI</p>
-              <p class="work-venue">Robotic hand tactile data collection, labeling, and quality assurance</p>
-              <div class="work-links">
-                <a class="research-link" href="projects.html">Projects</a>
-              </div>
-            </div>
-          </div>
+          </aside>
+      </div>
+      <figure class="main-figure">
+        <a class="figure-link" href="assets/img/research/robotics/workflow_multisensory_vla.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size research figure">
+          <img src="assets/img/research/robotics/workflow_multisensory_vla.png" width="2506" height="1104" alt="Research concept comparing vision-only robotic manipulation with a multisensory VLA policy using vision, tactile data, language and olfactory observations for object-state reasoning and execution." loading="lazy" decoding="async" />
+        </a>
+        <figcaption>
+          <span>Research concept: vision-only reasoning versus multisensory object-state understanding and task-aware action execution.</span>
+          <a class="figure-open" href="assets/img/research/robotics/workflow_multisensory_vla.png" target="_blank" rel="noopener noreferrer">Full-size figure ↗</a>
+        </figcaption>
+      </figure>
+      <div class="demo-pair" aria-label="Multisensory robot demonstration trials"><figure class="demo-block">
+        <div class="demo-header">
+          <h3>Fresh tofu trial</h3>
+          <span class="demo-meta">1920 × 1080 · 21 sec</span>
         </div>
-      </div>
+        <video class="demo-video " width="1920" height="1080" controls playsinline preload="none"
+               poster="assets/img/research/robotics/multisensory_fresh_hd.jpg" aria-label="Fresh tofu trial">
+          <source src="assets/img/research/robotics/multisensory_fresh_hd.mp4" type="video/mp4" />
+          <a href="assets/img/research/robotics/multisensory_fresh_hd.mp4">View demonstration video</a>
+        </video>
+        <figcaption>In this trial, the robot places the fresh tofu on the designated plate.</figcaption>
+      </figure><figure class="demo-block">
+        <div class="demo-header">
+          <h3>Spoiled tofu trial</h3>
+          <span class="demo-meta">1920 × 1080 · 26 sec</span>
+        </div>
+        <video class="demo-video " width="1920" height="1080" controls playsinline preload="none"
+               poster="assets/img/research/robotics/multisensory_spoiled_hd.jpg" aria-label="Spoiled tofu trial">
+          <source src="assets/img/research/robotics/multisensory_spoiled_hd.mp4" type="video/mp4" />
+          <a href="assets/img/research/robotics/multisensory_spoiled_hd.mp4">View demonstration video</a>
+        </video>
+        <figcaption>In this trial, the robot moves the spoiled tofu into the discard tray.</figcaption>
+      </figure></div>
+    </section>
 
-      <div class="demo-row">
-        <figure>
-          <h3 class="demo-heading">Fresh Tofu Trial</h3>
-          <picture class="demo-player">
-            <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/research/robotics/multisensory_fresh.jpg" />
-            <img src="assets/img/research/robotics/multisensory_fresh.gif" alt="A laboratory robot performs the fresh tofu manipulation trial." loading="lazy" width="448" height="252" />
-          </picture>
-          <figcaption>Example of the fresh-tofu manipulation trial.</figcaption>
-        </figure>
-        <figure>
-          <h3 class="demo-heading">Spoiled Tofu Trial</h3>
-          <picture class="demo-player">
-            <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/research/robotics/multisensory_spoiled.jpg" />
-            <img src="assets/img/research/robotics/multisensory_spoiled.gif" alt="A laboratory robot performs the spoiled tofu manipulation trial." loading="lazy" width="448" height="252" />
-          </picture>
-          <figcaption>Example of the spoiled-tofu manipulation trial.</figcaption>
-        </figure>
+    <section class="research-topic" id="vla-foundation">
+      <h2>VLA Foundation Models</h2>
+      <div class="topic-intro solo">
+        <div class="topic-summary"><p>We investigate foundation models for robot perception, language grounding, reasoning and action. Our research focuses on learning task-conditioned policies, integrating visual and proprioceptive observations, and adapting pretrained multimodal representations to manipulation in diverse environments.</p></div>
+        
       </div>
-      <p class="demo-note">The two animated previews are frame-sampled and accelerated from the presentation videos; they are not real-time latency measurements.</p>
+      <figure class="main-figure">
+        <a class="figure-link" href="assets/img/research/Embodided_AI_260220.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size research figure">
+          <img src="assets/img/research/Embodided_AI_260220.png" width="1074" height="444" alt="Overview of vision-language representations, planning from observations and natural-language instructions, and VLA policy action prediction with manipulation examples." loading="lazy" decoding="async" />
+        </a>
+        <figcaption>
+          <span>Research overview: vision-language representation, planning and action prediction for robotic manipulation.</span>
+          <a class="figure-open" href="assets/img/research/Embodided_AI_260220.png" target="_blank" rel="noopener noreferrer">Full-size figure ↗</a>
+        </figcaption>
+      </figure>
+      
     </section>
   </main>
 
