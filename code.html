@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Research papers and open-source code from the AIVS Lab." />
+  <title>Research Code | AIVS Lab</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Code page-only styles. The existing global stylesheet stays unchanged. -->
+  <style>
+    .research-code {
+      padding: 32px 0 48px;
+    }
+
+    .research-code h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 3.5vw, 36px);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .code-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border, rgba(136, 0, 0, 0.18));
+    }
+
+    .code-entry:last-child {
+      border-bottom: 0;
+      padding-bottom: 8px;
+    }
+
+    .code-figure {
+      margin: 0;
+      display: block;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      border-radius: 6px;
+      padding: 8px;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .code-figure:hover {
+      border-color: var(--creamson-2, #880000);
+    }
+
+    .code-figure img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .code-details {
+      min-width: 0;
+    }
+
+    .code-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 800;
+      hyphens: none;
+    }
+
+    .code-authors {
+      margin: 0 0 3px;
+      color: var(--muted, #5a5a5a);
+      font-size: 15px;
+    }
+
+    .code-venue {
+      margin: 0 0 8px;
+      color: var(--creamson-2, #880000);
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .code-summary {
+      margin: 0 0 13px;
+      color: var(--text, #1a1a1a);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .code-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .code-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--creamson-2, #880000);
+      border: 1px solid var(--creamson-2, #880000);
+      border-radius: 7px;
+      background: #fff;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .code-link:hover {
+      background: var(--creamson-2, #880000);
+      color: #fff;
+    }
+
+    .code-link:focus-visible,
+    .code-figure:focus-visible {
+      outline: 2px solid var(--creamson-2, #880000);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 720px) {
+      .research-code { padding: 24px 0 36px; }
+      .research-code h1 { margin-bottom: 4px; }
+      .code-entry {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 23px 0;
+      }
+      .code-title { font-size: 19px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/logo.png" alt="AIVS Lab Logo" />
+        <span class="brand-text">AIVS</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="members.html">Members</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="projects.html">Projects</a>
+        <a class="active" href="code.html" aria-current="page">Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container research-code">
+    <h1>Research Code</h1>
+
+    <!-- To add a new paper, copy one complete article block and place it first. -->
+
+    <!-- HazeCDG -->
+    <article class="code-entry">
+      <!-- Source: arXiv:2612.28660v2, Figure 2 (page 9). -->
+      <a class="code-figure" href="assets/img/code/hazecdg.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size HazeCDG qualitative comparison">
+        <img src="assets/img/code/hazecdg.png" width="1501" height="694"
+             alt="Comparison of haze removal methods on a real-world traffic scene, including DiffDehaze with HazeCDG." />
+      </a>
+      <div class="code-details">
+        <h2 class="code-title">Reusing Learned Degradation Models via Counter-Degradation Guidance for Diffusion Dehazing</h2>
+        <p class="code-authors">M. Park, B. Jang, B. Choi, Y.-G. Shin</p>
+        <p class="code-venue">arXiv preprint, 2026</p>
+        <p class="code-summary">A training-free approach that reuses a learned haze degradation model to guide a diffusion restorer toward clearer images at inference time.</p>
+        <div class="code-links">
+          <a class="code-link" href="https://arxiv.org/abs/2612.28660" target="_blank" rel="noopener noreferrer" aria-label="HazeCDG paper">Paper</a>
+          <a class="code-link" href="https://github.com/KU-AIVS/HAZECDG" target="_blank" rel="noopener noreferrer" aria-label="HazeCDG GitHub repository">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- SIFT-VLA -->
+    <article class="code-entry">
+      <!-- Source: arXiv:2612.23894v1, Figure 1 (page 3). -->
+      <a class="code-figure" href="assets/img/code/sift_vla.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size SIFT-VLA framework">
+        <img src="assets/img/code/sift_vla.png" width="1501" height="593" loading="lazy"
+             alt="SIFT-VLA framework selecting visual tokens using instruction relevance and feature diversity." />
+      </a>
+      <div class="code-details">
+        <h2 class="code-title">SIFT-VLA: Attention-Map-Free Relevance–Diversity Pruning for FlashAttention-Compatible Vision-Language-Action Inference</h2>
+        <p class="code-authors">W.-J. Wang, E.-S. Park, S.-J. Kim, S.-M. Kim, Y.-G. Shin</p>
+        <p class="code-venue">arXiv preprint, 2026</p>
+        <p class="code-summary">Training-free visual-token pruning that combines instruction relevance and feature diversity to accelerate VLA inference without explicit attention maps.</p>
+        <div class="code-links">
+          <a class="code-link" href="https://arxiv.org/abs/2612.23894" target="_blank" rel="noopener noreferrer" aria-label="SIFT-VLA paper">Paper</a>
+          <a class="code-link" href="https://github.com/KU-AIVS/SIFT-VLA" target="_blank" rel="noopener noreferrer" aria-label="SIFT-VLA GitHub repository">Code</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- FSPGD -->
+    <article class="code-entry">
+      <!-- Source: arXiv:2502.01262v3, Figure 1 (page 5; preprint of the published paper). -->
+      <a class="code-figure" href="assets/img/code/fspgd.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size FSPGD feature similarity comparison">
+        <img src="assets/img/code/fspgd.png" width="1501" height="559" loading="lazy"
+             alt="Cityscapes image, feature similarity heatmaps and semantic segmentation predictions, comparing FSPGD with other methods." />
+      </a>
+      <div class="code-details">
+        <h2 class="code-title">FSPGD: Rethinking Black-Box Attacks on Semantic Segmentation</h2>
+        <p class="code-authors">E.-S. Park, M. Park, Y.-G. Shin</p>
+        <p class="code-venue">Machine Vision and Applications, 2026</p>
+        <p class="code-summary">A feature-space method for studying the transferability of adversarial examples in semantic segmentation by disrupting intermediate feature relationships.</p>
+        <div class="code-links">
+          <a class="code-link" href="https://doi.org/10.1007/s00138-026-01919-5" target="_blank" rel="noopener noreferrer" aria-label="FSPGD paper">Paper</a>
+          <a class="code-link" href="https://github.com/KU-AIVS/FSPGD" target="_blank" rel="noopener noreferrer" aria-label="FSPGD GitHub repository">Code</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> AIVS Lab. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
