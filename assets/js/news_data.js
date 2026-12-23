@@ -96,7 +96,7 @@ globalThis.AIVS_NEWS = [
   {
     "date": "2026.09",
     "category": "Service",
-    "title": "Prof. Yong-Goo Shin appointed to the Daejeon Metropolitan City Informatization Committee",
+    "title": "Prof. Yong-Goo Shin appointed to the Daejeon City Informatization Committee",
     "highlight": false,
     "body": "Prof. Yong-Goo Shin begins a two-year term as a member of the Daejeon Metropolitan City Informatization Committee, contributing expert advice on the city's informatization projects. The term runs from September 2026 through August 2028.",
     "links": []
