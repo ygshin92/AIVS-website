@@ -450,6 +450,13 @@
       ></div>
     </section>
 
+    <!-- Highlights -->
+    <section class="news" id="homeHighlightsSection" aria-labelledby="highlightsTitle">
+      <h2 class="home-section-title" id="highlightsTitle">Highlights</h2>
+      <div class="news-list" id="homeHighlightsList"></div>
+    </section>
+    
+    <!-- News -->
     <section class="news" aria-labelledby="newsTitle">
       <h2 class="home-section-title" id="newsTitle">News</h2>
       <div class="news-list" id="homeNewsList"></div>
@@ -457,6 +464,7 @@
         <a class="view-all-news" href="news.html">View all news &rarr;</a>
       </div>
     </section>
+    
   </main>
 
   <footer class="site-footer">
@@ -468,7 +476,8 @@
   <script src="assets/js/news_data.js?v=2"></script>
 
   <script>
-    const HOME_NEWS_LIMIT = 12;
+    const HOME_HIGHLIGHT_LIMIT = 5;
+    const HOME_NEWS_LIMIT = 5;
     const HOME_MEDIA_JSON = "assets/home_media.json";
     const MAX_HOME_MEDIA = 6;
             const IMAGE_DURATION = 5000;
@@ -580,11 +589,37 @@
     }
 
     function initializeHomeNews(){
-      const list = document.getElementById("homeNewsList");
-      if(!list || !Array.isArray(globalThis.AIVS_NEWS)) return;
-      globalThis.AIVS_NEWS.slice(0, HOME_NEWS_LIMIT).forEach(item => {
-        list.appendChild(createNewsElement(item));
-      });
+      const highlightSection = document.getElementById("homeHighlightsSection");
+      const highlightList = document.getElementById("homeHighlightsList");
+      const newsList = document.getElementById("homeNewsList");
+    
+      if(!highlightSection || !highlightList || !newsList ||
+         !Array.isArray(globalThis.AIVS_NEWS)) return;
+    
+      // Sort news by date, newest first
+      const allNews = [...globalThis.AIVS_NEWS]
+        .sort((a, b) => b.date.localeCompare(a.date));
+    
+      // Highlights: latest 5 highlighted news
+      const highlights = allNews
+        .filter(item => item.highlight === true)
+        .slice(0, HOME_HIGHLIGHT_LIMIT);
+    
+      // News: latest 5 non-highlighted news
+      const regularNews = allNews
+        .filter(item => item.highlight !== true)
+        .slice(0, HOME_NEWS_LIMIT);
+    
+      highlightList.replaceChildren(
+        ...highlights.map(createNewsElement)
+      );
+    
+      newsList.replaceChildren(
+        ...regularNews.map(createNewsElement)
+      );
+    
+      // Hide Highlights section if there are no highlighted news items
+      highlightSection.hidden = highlights.length === 0;
     }
 
     const carouselSection = document.getElementById("homeCarouselSection");
