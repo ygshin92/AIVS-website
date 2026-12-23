@@ -4,6 +4,20 @@
 
 globalThis.AIVS_NEWS = [
    /* 2026.12.23 update */ 
+      {
+  "date": "2026.12",
+  "category": "Project",
+  "title": "AIVS Lab awarded an ETRI research service contract for VTLA-related technology development",
+  "highlight": false,
+  "body": "AIVS Lab has secured a research service contract with the Electronics and Telecommunications Research Institute (ETRI) to support robotic hand tactile data collection, labeling, and quality assurance. This project aims to establish a reliable data foundation for Vision–Tactile–Language–Action (VTLA) technologies and tactile-aware robotic manipulation.",
+  "links": [
+    {
+      "label": "Projects",
+      "url": "projects.html"
+    }
+  ]
+},
+   
     {
     "date": "2026.12",
     "category": "Award",
