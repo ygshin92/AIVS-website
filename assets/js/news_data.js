@@ -3,7 +3,56 @@
    conference entries use the conference month; project and service entries use their start month. */
 
 globalThis.AIVS_NEWS = [
+   /* 2026.12.23 update */ 
     {
+    "date": "2026.12",
+    "category": "Award",
+    "title": "Outstanding Paper Award at CEIC 2026",
+    "highlight": true,
+    "paperTitle": "IWC-VLA: Instruction-Weighted Representativeness-Based Visual Token Pruning",
+    "venue": "CEIC 2026, Jeju, South Korea",
+    "body": "AIVS Lab received an Outstanding Paper Award for its research on efficient visual token pruning for Vision-Language-Action (VLA) models. IWC-VLA adaptively balances instruction relevance and visual representativeness to retain task-critical information. Experiments on LIBERO using OpenVLA demonstrate effective robotic manipulation with substantially reduced visual tokens.",
+    "links": [
+      {
+        "label": "News",
+        "url": "https://www.m-i.kr/news/articleView.html?idxno=2034207"
+      },
+      {
+        "label": "University News",
+        "url": "https://kusemicon.korea.ac.kr/bbs/news/678/275498/artclView.do"
+      }
+    ]
+  },
+  {
+    "date": "2026.10",
+    "category": "Award",
+    "title": "Excellent Poster Award at IEEE GCCE 2026",
+    "highlight": true,
+    "paperTitle": "Region-Biased Attention for MM-DiT-Based Text-to-Video Object Control",
+    "venue": "2026 IEEE 15th Global Conference on Consumer Electronics (GCCE), Kobe, Japan",
+    "body": "AIVS Lab received the Excellent Poster Award (Outstanding Prize) for its research on spatial object control in text-to-video diffusion models. The proposed region-biased attention mechanism enables precise object placement in user-specified regions without additional training or architectural modifications.",
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://ieeexplore.ieee.org/abstract/document/11819791"
+      },
+      {
+        "label": "News",
+        "url": "https://www.veritas-a.com/news/articleView.html?idxno=640792"
+      },
+      {
+        "label": "University News",
+        "url": "https://aisemi.korea.ac.kr/bbs/news/678/275073/artclView.do"
+      },
+      {
+        "label": "Award Winners",
+        "url": "https://www.ieee-gcce.org/2026/awards.html"
+      }
+    ]
+  }, 
+   
+   /* Before */ 
+   {
     "date": "2026.09",
     "category": "Publication",
     "title": "New paper published in Machine Vision and Applications",
