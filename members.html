@@ -1,744 +1,411 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Members | AIVS Lab</title>
-<link href="assets/css/style.css" rel="stylesheet"/>
-<style>
-    :root {
-      --members-accent: #880000;
-      --members-border: rgba(136, 0, 0, 0.14);
-      --members-muted-bg: rgba(136, 0, 0, 0.035);
-      --members-shadow: 0 10px 30px rgba(80, 40, 40, 0.07);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members | AIVS Lab</title>
+  <meta name="description" content="Meet the principal investigator and student researchers of AIVS Lab at Korea University Sejong Campus.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Members-specific styles. The shared site stylesheet is unchanged. */
+    .members-page {
+      --member-accent: #880000;
+      --member-line: #e7e2e0;
+      --member-muted: #626262;
+      padding: 36px 0 64px;
     }
-
-    main.container {
-      padding: 30px 0 56px;
-    }
-
-    .members-section + .members-section {
-      margin-top: 58px;
-    }
-
-    .section-kicker {
-      margin: 0 0 8px;
-      color: var(--members-accent);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      margin: 0 0 22px;
-      font-size: 28px;
+    .members-page h1 {
+      font-size: clamp(32px, 4.5vw, 42px);
+      font-weight: 850;
       line-height: 1.2;
-      font-weight: 900;
-      letter-spacing: 0.1px;
+      letter-spacing: -.035em;
+      margin: 0 0 30px;
     }
-
-    .section-rule {
-      width: 100%;
-      height: 1px;
-      margin: 0 0 28px;
-      background: linear-gradient(
-        to right,
-        rgba(136, 0, 0, 0.28),
-        rgba(136, 0, 0, 0.08) 48%,
-        transparent
-      );
+    .members-section { scroll-margin-top: 120px; }
+    .members-section + .members-section { margin-top: 42px; }
+    .members-section h2 {
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+      margin: 0 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--member-line);
     }
-
-    /* ================= PRINCIPAL INVESTIGATOR ================= */
-    .pi-profile {
+    .pi-layout {
       display: grid;
-      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-      gap: 42px;
-      align-items: center;
+      grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
     }
-
-    .pi-photo-wrap {
-      width: 100%;
-      max-width: 280px;
-    }
-
-    .pi-photo {
-      display: block;
-      width: 100%;
+    .members-page .pi-portrait {
       aspect-ratio: 4 / 5;
+      width: 100%;
+      height: auto;
       object-fit: cover;
-      object-position: center;
-      border-radius: 18px;
-      border: 1px solid var(--members-border);
-      background: #fff;
-      box-shadow: var(--members-shadow);
+      object-position: center 35%;
+      border-radius: 8px;
+      border: 1px solid var(--member-line);
+      background: #f7f6f5;
     }
-
-    .pi-name {
-      margin: 0;
-      font-size: clamp(32px, 4vw, 42px);
-      line-height: 1.08;
-      font-weight: 900;
-      letter-spacing: -0.02em;
+    .pi-info { min-width: 0; }
+    .members-page .pi-name {
+      font-size: clamp(26px, 3.4vw, 36px);
+      font-weight: 850;
+      letter-spacing: -.035em;
+      line-height: 1.15;
+      margin: 0 0 7px;
     }
-
-    .pi-role {
-      margin: 10px 0 0;
-      font-size: 17px;
-      line-height: 1.6;
-      font-weight: 700;
-      color: var(--text);
+    .pi-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .pi-affiliation { margin: 2px 0 0; font-size: 15px; color: var(--member-muted); }
+    .pi-leadership {
+      color: var(--member-accent);
+      font-weight: 650;
+      font-size: 14px;
+      margin: 10px 0 14px;
     }
-
-    .pi-affiliation {
-      margin: 3px 0 0;
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
-
-    .pi-bio {
-      max-width: 760px;
-      margin: 20px 0 0;
-      font-size: 15px;
-      line-height: 1.78;
-      color: var(--text);
-    }
-
-    .appointments-block {
-      margin-top: 22px;
-      padding: 18px 20px;
-      border: 1px solid var(--members-border);
-      border-radius: 14px;
-      background: var(--members-muted-bg);
-    }
-
-    .appointments-title {
-      margin: 0 0 12px;
-      color: var(--members-accent);
+    .pi-interests { font-size: 14px; margin: 0 0 13px; }
+    .pi-contact { margin: 0; font-size: 13px; color: var(--member-muted); }
+    .pi-contact div { display: flex; align-items: baseline; gap: 8px; margin: 3px 0; }
+    .pi-contact dt { min-width: 44px; font-weight: 650; color: var(--text); }
+    .pi-contact dd { margin: 0; min-width: 0; }
+    .pi-contact a { color: var(--member-accent); text-underline-offset: 2px; }
+    .pi-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .pi-links a {
+      border: 1px solid var(--member-accent);
+      border-radius: 5px;
+      color: var(--member-accent);
       font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-weight: 700;
+      line-height: 1.5;
+      padding: 7px 13px;
+      text-decoration: none;
+      transition: background .15s ease, color .15s ease;
     }
-
-    .appointments-grid {
+    .pi-links a:hover { background: var(--member-accent); color: white; }
+    .service-details {
+      margin-top: 22px;
+      border-top: 1px solid var(--member-line);
+      border-bottom: 1px solid var(--member-line);
+    }
+    .service-details summary {
+      color: var(--member-accent);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 0;
+      cursor: pointer;
+    }
+    .service-details summary:hover { text-decoration: underline; }
+    .service-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 22px;
+      gap: 14px 28px;
       margin: 0;
-      padding: 0;
+      padding: 6px 0 18px;
       list-style: none;
     }
-
-    .appointments-grid li {
-      position: relative;
-      padding-left: 14px;
+    .service-list li { font-size: 13px; line-height: 1.55; }
+    .service-list strong { display: block; font-weight: 650; }
+    .service-list span { display: block; color: var(--member-muted); }
+    /* Compact, linked evidence of lab achievements. */
+    .lab-distinction {
+      margin: 25px 0 0;
+      padding: 15px 18px 16px;
+      background: #faf7f6;
+      border-left: 3px solid var(--member-accent);
+      border-radius: 0 6px 6px 0;
+    }
+    .lab-distinction h3 {
       font-size: 13px;
-      line-height: 1.55;
-      color: var(--text);
+      font-weight: 750;
+      color: var(--member-accent);
+      margin: 0 0 8px;
     }
-
-    .appointments-grid li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.7em;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--members-accent);
-      transform: translateY(-50%);
-    }
-
-    .appointment-role {
-      font-weight: 800;
-    }
-
-    .appointment-period {
-      display: block;
-      margin-top: 1px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .research-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 20px;
-    }
-
-    .research-tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 30px;
-      padding: 5px 11px;
-      border: 1px solid var(--members-border);
-      border-radius: 999px;
-      background: #fff;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .profile-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .profile-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 8px 14px;
-      border: 1px solid rgba(136, 0, 0, 0.22);
-      border-radius: 10px;
-      color: var(--members-accent);
-      background: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .profile-link:hover {
-      background: var(--members-muted-bg);
-      border-color: rgba(136, 0, 0, 0.38);
-      transform: translateY(-1px);
-    }
-
-    /* ================= GRADUATE STUDENTS ================= */
-    .students-grid {
+    .distinction-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px 26px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
     }
-
-    .student-profile {
-      min-width: 0;
+    .distinction-grid a { text-decoration: none; }
+    .distinction-grid a:hover strong { text-decoration: underline; }
+    .distinction-grid strong { display: block; font-size: 14px; line-height: 1.45; }
+    .distinction-grid span { display: block; font-size: 12px; color: var(--member-muted); margin-top: 2px; }
+    /* Equal-width portrait grid; the same layout for both student groups. */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px 24px;
+      align-items: start;
     }
-
-    .student-photo-wrap {
-      position: relative;
+    .member-card { min-width: 0; }
+    .member-photo {
       width: 100%;
-      overflow: hidden;
       aspect-ratio: 4 / 5;
-      border-radius: 16px;
-      border: 1px solid var(--members-border);
-      background: #f4f4f4;
-      box-shadow: 0 8px 24px rgba(80, 40, 40, 0.055);
-    }
-
-    .student-photo {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.25s ease;
-    }
-
-    .student-profile:hover .student-photo {
-      transform: scale(1.015);
-    }
-
-    .student-info {
-      padding: 14px 2px 0;
-    }
-
-    .student-name {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.25;
-      font-weight: 900;
-      letter-spacing: 0.05px;
-    }
-
-    .student-program {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .student-period {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    /* Optional: add this line to any student card when you want to show interests.
-       <p class="student-interest">Generative AI · Computer Vision</p>
-    */
-    .student-interest {
-      margin: 9px 0 0;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text);
-    }
-
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 920px) {
-      .pi-profile {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 30px;
-      }
-
-      .students-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 760px) {
-      .appointments-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 680px) {
-      main.container {
-        padding-top: 22px;
-      }
-
-      .members-section + .members-section {
-        margin-top: 46px;
-      }
-
-      .pi-profile {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .pi-photo-wrap {
-        max-width: 230px;
-      }
-
-      .section-title {
-        font-size: 24px;
-      }
-
-      .students-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 26px 14px;
-      }
-
-      .student-name {
-        font-size: 18px;
-      }
-    }
-
-    @media (max-width: 430px) {
-      .students-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .student-profile {
-        max-width: 320px;
-      }
-    }
-  
-    .contact-block {
-      margin-top: 22px;
-      padding: 17px 20px;
-      border-top: 1px solid var(--members-border);
-      border-bottom: 1px solid var(--members-border);
-    }
-
-    .contact-title {
-      margin: 0 0 10px;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--members-accent);
-    }
-
-    .contact-list {
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      gap: 7px 14px;
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .contact-list dt {
-      margin: 0;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .contact-list dd {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .contact-list a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .contact-list a:hover {
-      color: var(--members-accent);
-    }
-
-    .undergraduate-section {
-      margin-top: 56px;
-    }
-
-    .undergraduate-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px 26px;
-    }
-
-    .undergraduate-profile {
-      min-width: 0;
-      text-align: center;
-    }
-
-    .undergraduate-photo-wrap {
-      position: relative;
-      width: 100%;
       overflow: hidden;
-      aspect-ratio: 4 / 5;
-      border-radius: 16px;
-      border: 1px solid var(--members-border);
-      background: #f4f4f4;
-      box-shadow: 0 8px 24px rgba(80, 40, 40, 0.055);
+      border-radius: 8px;
+      background: #f7f6f5;
+      border: 1px solid var(--member-line);
     }
-
-    .undergraduate-photo {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.25s ease;
+    .member-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 36%; }
+    .member-card h3 { font-size: 17px; font-weight: 800; line-height: 1.3; margin: 10px 0 5px; letter-spacing: -.02em; }
+    .member-program { font-size: 13px; line-height: 1.45; margin: 0; color: #343434; }
+    .member-period { color: var(--member-muted); font-size: 12px; margin: 3px 0 0; line-height: 1.5; }
+    .member-period.incoming { color: var(--member-accent); font-weight: 650; }
+    .member-works { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--member-line); }
+    .work-label { display: block; color: var(--member-muted); font-size: 11px; line-height: 1.4; margin-bottom: 5px; }
+    .work-links { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .work-links a {
+      font-size: 11.5px;
+      font-weight: 650;
+      line-height: 1.4;
+      text-decoration: none;
+      color: var(--member-accent);
+      background: #faf6f5;
+      border: 1px solid #eadfdd;
+      border-radius: 4px;
+      padding: 3px 7px;
     }
-
-    .undergraduate-profile:hover .undergraduate-photo {
-      transform: scale(1.015);
+    .work-links a:hover { background: #f2e7e4; text-decoration: underline; }
+    .members-page a:focus-visible, .members-page summary:focus-visible {
+      outline: 2px solid var(--member-accent);
+      outline-offset: 3px;
     }
-
-    .undergraduate-name {
-      margin: 14px 0 0;
-      font-size: 20px;
-      line-height: 1.25;
-      font-weight: 900;
-      letter-spacing: 0.05px;
+    @media (max-width: 900px) {
+      .member-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 20px; }
     }
-
-    @media (max-width: 680px) {
-      .undergraduate-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 26px 14px;
-      }
-
-      .undergraduate-name {
-        font-size: 18px;
-      }
+    @media (max-width: 650px) {
+      .members-page { padding-top: 24px; padding-bottom: 42px; }
+      .members-page h1 { margin-bottom: 24px; }
+      .members-section + .members-section { margin-top: 32px; }
+      .members-section h2 { margin-bottom: 17px; }
+      .pi-layout { grid-template-columns: 1fr; gap: 17px; }
+      .members-page .pi-portrait { width: 160px; max-width: 100%; }
+      .service-list, .distinction-grid { grid-template-columns: 1fr; }
+      .distinction-grid { gap: 13px; }
+      .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 13px; }
+      .member-card h3 { font-size: 15px; }
+      .member-program { font-size: 12px; }
+      .work-links a { padding: 3px 5px; }
     }
-
-    @media (max-width: 430px) {
-      .undergraduate-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .undergraduate-profile {
-        max-width: 320px;
-      }
-    }
-
   </style>
 </head>
 <body>
-<header class="site-header">
-<div class="container header-inner">
-<a class="brand" href="index.html">
-<img alt="AIVS Lab Logo" class="brand-logo" src="assets/img/logo.png"/>
-<span class="brand-text">AIVS</span>
-</a>
-<nav class="nav">
-<a href="index.html">Home</a>
-<a class="active" href="members.html">Members</a>
-<a href="research.html">Research</a>
-<a href="publications.html">Publications</a>
-<a href="projects.html">Projects</a>
-<a href="code.html">Code</a>
-</nav>
-</div>
-</header>
-<main class="container">
-<!-- ================= PRINCIPAL INVESTIGATOR ================= -->
-<section aria-labelledby="piTitle" class="members-section">
-<p class="section-kicker">AIVS Lab</p>
-<h1 class="section-title" id="piTitle">Principal Investigator</h1>
-<div class="section-rule"></div>
-<div class="pi-profile">
-<div class="pi-photo-wrap">
-<img alt="Prof. Yong-Goo Shin" class="pi-photo" src="assets/img/prof_yonggoo_shin.jpg"/>
-</div>
-<div class="pi-content">
-<h2 class="pi-name">Yong-Goo Shin</h2>
-<p class="pi-role">Associate Professor</p>
-<p class="pi-affiliation">
-            Department of Electronics and Information Engineering<br/>
-            Korea University Sejong Campus
-          </p>
-<!-- Edit this paragraph when you want to update the PI introduction. -->
-<p class="pi-bio">
-            His research focuses on generative AI, physical and embodied AI,
-            computer vision, and multimodal intelligent systems, with an emphasis
-            on building AI systems that connect perception, reasoning, and action.
-          </p>
-<div class="appointments-block">
-<h3 class="appointments-title">Current &amp; Selected Appointments</h3>
-<ul class="appointments-grid">
-<li>
-<span class="appointment-role">Associate Dean for Academic Affairs, College of Science and Technology</span>
-<span class="appointment-period">Korea University Sejong Campus · Sep. 2026 – Present</span>
-</li>
-<li>
-<span class="appointment-role">Chair, Department of Electronics and Information Engineering</span>
-<span class="appointment-period">Korea University Sejong Campus · Mar. 2026 – Present</span>
-</li>
-<li>
-<span class="appointment-role">Director, Finance Division</span>
-<span class="appointment-period">Korean Institute of Communications and Information Sciences (KICS) · Jan. 2026 – Present</span>
-</li>
-<li>
-<span class="appointment-role">Member, Informatization Committee</span>
-<span class="appointment-period">Daejeon Metropolitan City · Sep. 2026 – Aug. 2028</span>
-</li>
-<li>
-<span class="appointment-role">Deputy Director, BK21 Smart Energy Program</span>
-<span class="appointment-period">Korea University Sejong Campus · May 2025 – Present</span>
-</li>
-<li>
-<span class="appointment-role">Adjunct Professor, Department of Digital Healthcare Engineering</span>
-<span class="appointment-period">Korea University Sejong Campus · Mar. 2025 – Present</span>
-</li>
-</ul>
-</div>
-<div aria-label="Research interests" class="research-tags">
-<span class="research-tag">Generative AI</span>
-<span class="research-tag">Physical AI</span>
-<span class="research-tag">Computer Vision</span>
-<span class="research-tag">Multimodal AI</span>
-</div>
-<div class="contact-block">
-<h3 class="contact-title">Contact</h3>
-<dl class="contact-list">
-<dt>Email</dt>
-<dd><a href="mailto:ygshin92@korea.ac.kr">ygshin92@korea.ac.kr</a></dd>
-<dt>Office</dt>
-<dd>Room 204, Science and Technology Building 1, Korea University Sejong Campus</dd>
-</dl>
-</div><div class="profile-links">
-<a class="profile-link" href="mailto:ygshin92@korea.ac.kr">Email</a>
-<a class="profile-link" href="publications.html">Publications</a>
-<a class="profile-link" href="https://scholar.google.com/citations?hl=en&amp;user=TNWHgVEAAAAJ" rel="noopener noreferrer" target="_blank">Google Scholar</a>
-</div>
-</div>
-</div>
-</section>
-<!-- ================= GRADUATE STUDENTS ================= -->
-<section aria-labelledby="graduateTitle" class="members-section">
-<p class="section-kicker">Current Members</p>
-<h2 class="section-title" id="graduateTitle">Graduate Students</h2>
-<div class="section-rule"></div>
-<div class="students-grid">
-<!--
-          ADDING A NEW STUDENT
-          1) Put the photo in: assets/img/students/
-          2) Copy one complete <article class="student-profile">...</article> block below.
-          3) Change the image filename, alt text, name, program, and start date.
-          4) Keep the new <article> inside this .students-grid div.
-        -->
-<article class="student-profile">
-<div class="student-photo-wrap">
-<img alt="Woo-Jin Wang" class="student-photo" src="assets/img/students/왕우진.jpg"/>
-</div>
-<div class="student-info">
-<h3 class="student-name">Woo-Jin Wang</h3>
-<p class="student-program">Integrated M.S.–Ph.D. Program</p>
-<p class="student-period">Mar. 2024 – Present</p>
-</div>
-</article>
-<article class="student-profile">
-<div class="student-photo-wrap">
-<img alt="Miso Park" class="student-photo" src="assets/img/students/박미소.jpg"/>
-</div>
-<div class="student-info">
-<h3 class="student-name">Miso Park</h3>
-<p class="student-program">Integrated M.S.–Ph.D. Program</p>
-<p class="student-period">Mar. 2024 – Present</p>
-</div>
-</article>
-<article class="student-profile">
-<div class="student-photo-wrap">
-<img alt="Eun-Sol Park" class="student-photo" src="assets/img/students/박은솔.jpg"/>
-</div>
-<div class="student-info">
-<h3 class="student-name">Eun-Sol Park</h3>
-<p class="student-program">Integrated M.S.–Ph.D. Program</p>
-<p class="student-period">Mar. 2024 – Present</p>
-</div>
-</article>
-<article class="student-profile">
-<div class="student-photo-wrap">
-<img alt="Sung-Jun Kim" class="student-photo" src="assets/img/students/김성준.jpg"/>
-</div>
-<div class="student-info">
-<h3 class="student-name">Sung-Jun Kim</h3>
-<p class="student-program">Integrated M.S.–Ph.D. Program</p>
-<p class="student-period">Mar. 2025 – Present</p>
-</div>
-</article>
-<article class="student-profile">
-<div class="student-photo-wrap">
-<img alt="Boo-Sin Choi" class="student-photo" src="assets/img/students/최부신.jpg"/>
-</div>
-<div class="student-info">
-<h3 class="student-name">Boo-Sin Choi</h3>
-<p class="student-program">Integrated M.S.–Ph.D. Program</p>
-<p class="student-period">Mar. 2025 – Present</p>
-</div>
-</article>
-    
-<article class="student-profile">
-<div class="student-photo-wrap">
-<img alt="Bo-Seok Jang" class="student-photo" src="assets/img/students/장보석.jpg"/>
-</div>
-<div class="student-info">
-<h3 class="student-name">Bo-Seok Jang</h3>
-<p class="student-program">Integrated M.S.–Ph.D. Program</p>
-<p class="student-period">Mar. 2025 – Present</p>
-</div>
-</article>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/logo.png" alt="AIVS Lab Logo">
+        <span class="brand-text">AIVS</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" aria-current="page" href="members.html">Members</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="projects.html">Projects</a>
+        <a href="code.html">Code</a>
+      </nav>
+    </div>
+  </header>
 
-<article class="student-profile">
-<div class="student-photo-wrap">
-<img alt="Bo-Seok Jang" class="student-photo" src="assets/img/students/조종혁.jpg"/>
-</div>
-<div class="student-info">
-<h3 class="student-name">Jong-Hyuk Cho</h3>
-<p class="student-program">Ph.D. Program</p>
-<p class="student-period">Sep. 2026 – Present</p>
-</div>
-</article>
-    
-</div>
-</section>
-<section aria-labelledby="undergraduateTitle" class="members-section undergraduate-section">
-<p class="section-kicker">Current Members</p>
-<h2 class="section-title" id="undergraduateTitle">Undergraduate Students</h2>
-<div class="section-rule"></div>
-<div class="undergraduate-grid">
-<!--
-      ADDING AN UNDERGRADUATE STUDENT
+  <main class="container members-page">
+    <h1>Members</h1>
 
-      1) Put the photo in:
-         assets/img/students/
-
-      2) Copy the complete example block below OUTSIDE this comment.
-
-      3) Change only:
-         - image filename
-         - alt text
-         - student name
-
-      Example:
-
-      <article class="undergraduate-profile">
-        <div class="undergraduate-photo-wrap">
-          <img
-            class="undergraduate-photo"
-            src="assets/img/students/student_name.jpg"
-            alt="Student Name"
-          />
+    <!-- Principal Investigator -->
+    <section class="members-section" id="principal-investigator">
+      <h2>Principal Investigator</h2>
+      <div class="pi-layout">
+        <img class="pi-portrait" src="assets/img/prof_yonggoo_shin.jpg" alt="Prof. Yong-Goo Shin">
+        <div class="pi-info">
+          <h3 class="pi-name">Yong-Goo Shin</h3>
+          <p class="pi-title">Associate Professor</p>
+          <p class="pi-affiliation">Department of Electronics and Information Engineering<br>Korea University Sejong Campus</p>
+          <p class="pi-leadership">Associate Dean for Academic Affairs · Department Chair</p>
+          <p class="pi-interests"><strong>Research interests:</strong> Generative AI, Physical AI &amp; Robotics, Computer Vision, and Multimodal AI.</p>
+          <dl class="pi-contact">
+            <div><dt>Email</dt><dd><a href="mailto:ygshin92@korea.ac.kr">ygshin92@korea.ac.kr</a></dd></div>
+            <div><dt>Office</dt><dd>Room 204, Science and Technology Building 1, Korea University Sejong Campus</dd></div>
+          </dl>
+          <div class="pi-links">
+            <a href="https://scholar.google.com/citations?hl=en&amp;user=TNWHgVEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a href="publications.html">Publications</a>
+          </div>
         </div>
-        <h3 class="undergraduate-name">Student Name</h3>
-      </article>
-    -->
-      
-    <article class="undergraduate-profile">
-        <div class="undergraduate-photo-wrap">
-          <img
-            class="undergraduate-photo"
-            src="assets/img/students/김수민.jpg"
-            alt="김수민"
-          />
+      </div>
+
+      <!-- Full appointments remain accessible, but collapsed by default. -->
+      <details class="service-details">
+        <summary>Academic &amp; Professional Service</summary>
+        <ul class="service-list">
+          <li><strong>Associate Dean for Academic Affairs, College of Science and Technology</strong><span>Korea University Sejong Campus · Sep. 2026 – Present</span></li>
+          <li><strong>Chair, Department of Electronics and Information Engineering</strong><span>Korea University Sejong Campus · Mar. 2026 – Present</span></li>
+          <li><strong>Director, Finance Division</strong><span>Korean Institute of Communications and Information Sciences (KICS) · Jan. 2026 – Present</span></li>
+          <li><strong>Member, Informatization Committee</strong><span>Daejeon Metropolitan City · Sep. 2026 – Aug. 2028</span></li>
+          <li><strong>Deputy Director, BK21 Smart Energy Program</strong><span>Korea University Sejong Campus · May 2025 – Present</span></li>
+          <li><strong>Adjunct Professor, Department of Digital Healthcare Engineering</strong><span>Korea University Sejong Campus · Mar. 2025 – Present</span></li>
+        </ul>
+      </details>
+
+      <aside class="lab-distinction" aria-label="Selected lab distinctions">
+        <h3>Selected Lab Distinctions · 2026</h3>
+        <div class="distinction-grid">
+          <a href="https://www.m-i.kr/news/articleView.html?idxno=2034207" target="_blank" rel="noopener noreferrer">
+            <strong>Outstanding Paper Award · CEIC 2026</strong>
+            <span>IWC-VLA · Award news</span>
+          </a>
+          <a href="https://www.veritas-a.com/news/articleView.html?idxno=640792" target="_blank" rel="noopener noreferrer">
+            <strong>Excellent Poster Award · IEEE GCCE 2026</strong>
+            <span>Region-Biased Attention · Award news</span>
+          </a>
         </div>
-        <h3 class="undergraduate-name">Sumin Kim</h3>
-    </article>
+      </aside>
+    </section>
 
+    <!-- Graduate Students: current + incoming -->
+    <section class="members-section" id="graduate-students">
+      <h2>Graduate Students</h2>
+      <div class="member-grid">
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/왕우진.jpg" alt="Woo-Jin Wang" loading="lazy" decoding="async"></div>
+          <h3>Woo-Jin Wang</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period">Mar. 2024 – Present</p>
+          <div class="member-works">
+            <span class="work-label">Selected work</span>
+            <div class="work-links">
+              <a href="https://arxiv.org/abs/2612.23894" title="SIFT-VLA (arXiv preprint, 2026)" target="_blank" rel="noopener noreferrer">SIFT-VLA</a>
+              <a href="https://www.m-i.kr/news/articleView.html?idxno=2034207" title="IWC-VLA award news (CEIC 2026)" target="_blank" rel="noopener noreferrer">IWC-VLA</a>
+            </div>
+          </div>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/박미소.jpg" alt="Miso Park" loading="lazy" decoding="async"></div>
+          <h3>Miso Park</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period">Mar. 2024 – Present</p>
+          <div class="member-works">
+            <span class="work-label">Selected work</span>
+            <div class="work-links">
+              <a href="https://arxiv.org/abs/2612.28660" title="HazeCDG (arXiv preprint, 2026)" target="_blank" rel="noopener noreferrer">HazeCDG</a>
+              <a href="https://doi.org/10.1007/s00138-026-01919-5" title="FSPGD (Machine Vision and Applications, 2026)" target="_blank" rel="noopener noreferrer">FSPGD</a>
+              <a href="https://ieeexplore.ieee.org/abstract/document/11819791" title="Region-Biased Attention for MM-DiT-Based Text-to-Video Object Control (IEEE GCCE 2026)" target="_blank" rel="noopener noreferrer">GCCE 2026</a>
+            </div>
+          </div>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/박은솔.jpg" alt="Eun-Sol Park" loading="lazy" decoding="async"></div>
+          <h3>Eun-Sol Park</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period">Mar. 2024 – Present</p>
+          <div class="member-works">
+            <span class="work-label">Selected work</span>
+            <div class="work-links">
+              <a href="https://arxiv.org/abs/2612.23894" title="SIFT-VLA (arXiv preprint, 2026)" target="_blank" rel="noopener noreferrer">SIFT-VLA</a>
+              <a href="https://doi.org/10.1007/s00138-026-01919-5" title="FSPGD (Machine Vision and Applications, 2026)" target="_blank" rel="noopener noreferrer">FSPGD</a>
+              <a href="https://www.m-i.kr/news/articleView.html?idxno=2034207" title="IWC-VLA award news (CEIC 2026)" target="_blank" rel="noopener noreferrer">IWC-VLA</a>
+            </div>
+          </div>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/김성준.jpg" alt="Sung-Jun Kim" loading="lazy" decoding="async"></div>
+          <h3>Sung-Jun Kim</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period">Mar. 2025 – Present</p>
+          <div class="member-works">
+            <span class="work-label">Selected work</span>
+            <div class="work-links">
+              <a href="https://arxiv.org/abs/2612.23894" title="SIFT-VLA (arXiv preprint, 2026)" target="_blank" rel="noopener noreferrer">SIFT-VLA</a>
+              <a href="https://ieeexplore.ieee.org/abstract/document/11819791" title="Region-Biased Attention for MM-DiT-Based Text-to-Video Object Control (IEEE GCCE 2026)" target="_blank" rel="noopener noreferrer">GCCE 2026</a>
+            </div>
+          </div>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/최부신.jpg" alt="Boo-Sin Choi" loading="lazy" decoding="async"></div>
+          <h3>Boo-Sin Choi</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period">Mar. 2025 – Present</p>
+          <div class="member-works">
+            <span class="work-label">Selected work</span>
+            <div class="work-links">
+              <a href="https://arxiv.org/abs/2612.28660" title="HazeCDG (arXiv preprint, 2026)" target="_blank" rel="noopener noreferrer">HazeCDG</a>
+              <a href="https://ieeexplore.ieee.org/abstract/document/11819791" title="Region-Biased Attention for MM-DiT-Based Text-to-Video Object Control (IEEE GCCE 2026)" target="_blank" rel="noopener noreferrer">GCCE 2026</a>
+            </div>
+          </div>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/장보석.jpg" alt="Bo-Seok Jang" loading="lazy" decoding="async"></div>
+          <h3>Bo-Seok Jang</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period">Mar. 2025 – Present</p>
+          <div class="member-works">
+            <span class="work-label">Selected work</span>
+            <div class="work-links">
+              <a href="https://arxiv.org/abs/2612.28660" title="HazeCDG (arXiv preprint, 2026)" target="_blank" rel="noopener noreferrer">HazeCDG</a>
+              <a href="https://ieeexplore.ieee.org/abstract/document/11819791" title="Region-Biased Attention for MM-DiT-Based Text-to-Video Object Control (IEEE GCCE 2026)" target="_blank" rel="noopener noreferrer">GCCE 2026</a>
+            </div>
+          </div>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/조종혁.jpg" alt="Jong-Hyuk Cho" loading="lazy" decoding="async"></div>
+          <h3>Jong-Hyuk Cho</h3>
+          <p class="member-program">Ph.D. Program</p>
+          <p class="member-period">Sep. 2026 – Present</p>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/김수민.jpg" alt="Sumin Kim" loading="lazy" decoding="async"></div>
+          <h3>Sumin Kim</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period incoming">Incoming · Mar. 2027</p>
+          <div class="member-works">
+            <span class="work-label">Selected work</span>
+            <div class="work-links">
+              <a href="https://arxiv.org/abs/2612.23894" title="SIFT-VLA (arXiv preprint, 2026)" target="_blank" rel="noopener noreferrer">SIFT-VLA</a>
+              <a href="https://www.m-i.kr/news/articleView.html?idxno=2034207" title="IWC-VLA award news (CEIC 2026)" target="_blank" rel="noopener noreferrer">IWC-VLA</a>
+            </div>
+          </div>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/지은주.jpg" alt="Eunju Ji" loading="lazy" decoding="async"></div>
+          <h3>Eunju Ji</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period incoming">Incoming · Mar. 2027</p>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/이태석.jpg" alt="Taeseok Rhee" loading="lazy" decoding="async"></div>
+          <h3>Taeseok Rhee</h3>
+          <p class="member-program">Integrated M.S.–Ph.D. Program</p>
+          <p class="member-period incoming">Incoming · Mar. 2027</p>
+        </article>
+      </div>
+    </section>
 
-    <article class="undergraduate-profile">
-        <div class="undergraduate-photo-wrap">
-          <img
-            class="undergraduate-photo"
-            src="assets/img/students/김한솔.jpg"
-            alt="김한솔"
-          />
-        </div>
-        <h3 class="undergraduate-name">Hansol Kim</h3>
-    </article>
+    <!-- Undergraduate Students -->
+    <section class="members-section" id="undergraduate-students">
+      <h2>Undergraduate Students</h2>
+      <div class="member-grid">
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/김한솔.jpg" alt="Hansol Kim" loading="lazy" decoding="async"></div>
+          <h3>Hansol Kim</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><img src="assets/img/students/이현석.jpg" alt="Hyunseok Lee" loading="lazy" decoding="async"></div>
+          <h3>Hyunseok Lee</h3>
+          <div class="member-works">
+            <span class="work-label">Selected work</span>
+            <div class="work-links">
+              <a href="https://www.m-i.kr/news/articleView.html?idxno=2034207" title="IWC-VLA award news (CEIC 2026)" target="_blank" rel="noopener noreferrer">IWC-VLA</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
-    <article class="undergraduate-profile">
-        <div class="undergraduate-photo-wrap">
-          <img
-            class="undergraduate-photo"
-            src="assets/img/students/지은주.jpg"
-            alt="지은주"
-          />
-        </div>
-        <h3 class="undergraduate-name">Eunju Ji</h3>
-    </article>
-
-    <article class="undergraduate-profile">
-        <div class="undergraduate-photo-wrap">
-          <img
-            class="undergraduate-photo"
-            src="assets/img/students/이현석.jpg"
-            alt="이현석"
-          />
-        </div>
-        <h3 class="undergraduate-name">Hyunseok Lee</h3>
-    </article>
-
-    <article class="undergraduate-profile">
-        <div class="undergraduate-photo-wrap">
-          <img
-            class="undergraduate-photo"
-            src="assets/img/students/이태석.jpg"
-            alt="이태석"
-          />
-        </div>
-        <h3 class="undergraduate-name">Taeseok Rhee</h3>
-    </article>
-
-
-</div>
-</section></main>
-<footer class="site-footer">
-<div class="container">
-<p>© <span id="year"></span> AIVS Lab.</p>
-</div>
-</footer>
-<script>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> AIVS Lab.</p>
+    </div>
+  </footer>
+  <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
