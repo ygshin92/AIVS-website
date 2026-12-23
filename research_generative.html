@@ -3,115 +3,221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="We develop generative models for visual creation, controllable synthesis, and image restoration. Our research spans spatially and temporally consistent 3D/4D generation, controllable image and video diffusion, dynamic scene representations, and degradation-aware visual reconstruction." />
   <title>Generative &amp; Restoration AI | AIVS Lab</title>
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
-    :root {
-      --research-accent: #880000;
-      --research-border: rgba(26, 26, 26, 0.14);
+    /* Research detail page styles. Shared header and footer use style.css. */
+    .research-detail {
+      --detail-accent: var(--creamson-2, #880000);
+      --detail-line: var(--border, rgba(136, 0, 0, .18));
+      padding: 30px 0 48px;
     }
-
-    main.container {
-      padding: 38px 0 68px;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 42px;
-      color: var(--muted);
+    .research-detail .back-link {
+      display: inline-block;
+      margin: 0 0 22px;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
+      color: var(--detail-accent);
       text-decoration: none;
     }
-
-    .back-link:hover { color: var(--research-accent); }
-
-    .detail-eyebrow {
-      margin: 0 0 12px;
-      color: var(--research-accent);
-      font-size: 13px;
+    .research-detail .back-link:hover { text-decoration: underline; }
+    .research-detail .research-intro h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
       font-weight: 900;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
     }
-
-    .detail-title {
-      max-width: 860px;
+    .research-detail .research-intro p {
+      max-width: 790px;
       margin: 0;
-      font-size: clamp(38px, 5vw, 58px);
-      font-weight: 900;
-      line-height: 1.04;
-      letter-spacing: -0.025em;
-    }
-
-    .detail-rule {
-      height: 1px;
-      margin: 34px 0 34px;
-      background: var(--research-border);
-    }
-
-    .detail-media-wrap {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-      margin: 0 0 34px;
-    }
-
-    .detail-media {
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 440px;
-      border-radius: 16px;
-    }
-
-    .detail-copy {
-      max-width: 900px;
       font-size: 17px;
-      line-height: 1.78;
-      color: var(--text);
+      line-height: 1.65;
+      color: var(--muted, #5a5a5a);
     }
-
-    .detail-copy p { margin: 0; }
-
-    .topics {
-      margin-top: 42px;
-      padding-top: 26px;
-      border-top: 1px solid var(--research-border);
+    .research-detail .research-topic {
+      padding: 28px 0;
+      border-top: 1px solid var(--detail-line);
+      margin-top: 0;
     }
-
-    .topics h2 {
-      margin: 0 0 16px;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .research-detail .research-topic:first-of-type { margin-top: 28px; }
+    .research-detail .research-topic h2 {
+      margin: 0 0 14px;
+      font-size: clamp(21px, 2.5vw, 25px);
+      line-height: 1.3;
+      font-weight: 800;
     }
-
-    .topic-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
+    .research-detail .topic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 48%) minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
     }
-
-    .topic {
-      padding: 7px 11px;
-      border: 1px solid rgba(136, 0, 0, 0.18);
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
+    .research-detail .topic-content { min-width: 0; }
+    .research-detail .topic-content > p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .research-detail figure { margin: 0; min-width: 0; }
+    .research-detail .figure-link {
+      display: block;
+      border: 1px solid rgba(0, 0, 0, .10);
+      border-radius: 7px;
+      overflow: hidden;
+      padding: 7px;
       background: #fff;
     }
+    .research-detail .figure-link:hover { border-color: var(--detail-accent); }
+    .research-detail figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .research-detail figcaption {
+      color: var(--muted, #5a5a5a);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 7px;
+    }
+    .research-detail .related-work { margin-top: 19px; }
+    .research-detail .related-work h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 850;
+      color: var(--detail-accent);
+    }
+    .research-detail .work {
+      padding: 10px 0;
+      border-top: 1px solid rgba(0, 0, 0, .09);
+    }
+    .research-detail .work:last-child { padding-bottom: 0; }
+    .research-detail .work-title {
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 750;
+      margin: 0 0 3px;
+    }
+    .research-detail .work-venue {
+      margin: 0 0 8px;
+      color: var(--muted, #5a5a5a);
+      font-size: 13px;
+    }
+    .research-detail .work-links { display: flex; flex-wrap: wrap; gap: 7px; }
+    .research-detail .research-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--detail-accent);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--detail-accent);
+      background: #fff;
+    }
+    .research-detail .research-link:hover { color: #fff; background: var(--detail-accent); }
+    .research-detail .research-link:focus-visible,
+    .research-detail .figure-link:focus-visible,
+    .research-detail .back-link:focus-visible {
+      outline: 2px solid var(--detail-accent);
+      outline-offset: 3px;
+    }
+    .research-detail .demo-row {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .research-detail .demo-heading {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 9px;
+    }
+    .research-detail .demo-row > figure,
+    .research-detail .demo-single {
+      min-width: 0;
+    }
+    .research-detail .demo-player {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #f3f3f3;
+      border-radius: 7px;
+      border: 1px solid rgba(0, 0, 0, .10);
+      overflow: hidden;
+      object-fit: contain;
+    }
+    .research-detail .demo-player img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .research-detail .demo-single { margin-top: 18px; }
+    .research-detail .demo-explainer {
+      padding-top: 26px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted, #5a5a5a);
+    }
+    .research-detail .demo-explainer p { margin: 0; }
+    .research-detail .demo-note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--muted, #5a5a5a);
+    }
+    @media (max-width: 720px) {
+      .research-detail { padding: 22px 0 32px; }
+      .research-detail .back-link { margin-bottom: 18px; }
+      .research-detail .research-intro p { font-size: 16px; }
+      .research-detail .research-topic { padding: 22px 0; }
+      .research-detail .topic-grid,
+      .research-detail .demo-row { grid-template-columns: 1fr; gap: 15px; }
+      .research-detail .demo-row { margin-top: 19px; }
+      .research-detail .demo-explainer { padding-top: 0; }
+    }
 
-    @media (max-width: 680px) {
-      main.container { padding-top: 28px; }
-      .back-link { margin-bottom: 32px; }
-      .detail-media { max-height: 300px; }
-      .detail-copy { font-size: 16px; }
+    /* Small image groups preserve the source figures' aspect ratios. */
+    .research-detail .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+    .research-detail .visual-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .research-detail .visual-grid .figure-link { padding: 4px; }
+    .research-detail .visual-label {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted, #5a5a5a);
+      font-size: 12px;
+      text-align: center;
+    }
+    .research-detail .visual-stack { display: grid; gap: 10px; }
+    .research-detail .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted, #5a5a5a);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+    .research-detail .mini-flow span {
+      border: 1px solid var(--detail-line);
+      border-radius: 5px;
+      background: #fff;
+      padding: 5px 7px;
+    }
+    .research-detail .demo-player { aspect-ratio: var(--ratio, 16 / 9); }
+    @media (max-width: 400px) {
+      .research-detail .visual-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -122,7 +228,7 @@
         <img class="brand-logo" src="assets/img/logo.png" alt="AIVS Lab Logo" />
         <span class="brand-text">AIVS</span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="members.html">Members</a>
         <a class="active" href="research.html">Research</a>
@@ -133,33 +239,95 @@
     </div>
   </header>
 
-  <main class="container">
-    <a class="back-link" href="research.html">← Back to Research</a>
+  <main class="container research-detail">
+    <a class="back-link" href="research.html">&larr; Back to Research</a>
+    <div class="research-intro">
+      <h1>Generative &amp; Restoration AI</h1>
+      <p>We develop generative models for visual creation, controllable synthesis, and image restoration. Our research spans spatially and temporally consistent 3D/4D generation, controllable image and video diffusion, dynamic scene representations, and degradation-aware visual reconstruction.</p>
+    </div>
 
-    <section>
-      <p class="detail-eyebrow">Research Direction 01</p>
-      <h1 class="detail-title">Generative &amp; Restoration AI</h1>
-      <div class="detail-rule"></div>
-
-      <div class="detail-media-wrap">
-        <img class="detail-media" src="assets/img/research/Generative_260220.png" alt="Generative and Restoration AI research" />
-      </div>
-
-      <div class="detail-copy">
-        <p>We study modern generative models including diffusion models, GAN variants, and recent video and 3D/4D generative frameworks. Our research emphasizes controllable generation, temporal and spatial consistency, efficient inference, and safety. We aim to build practical generative pipelines that can reliably produce high-quality images, videos, and 3D/4D representations under real-world computational and deployment constraints.</p>
-      </div>
-
-      <div class="topics">
-        <h2>Research Topics</h2>
-        <div class="topic-list">
-        <span class="topic">Diffusion Models</span>
-        <span class="topic">Video Generation</span>
-        <span class="topic">3D / 4D Generation</span>
-        <span class="topic">Controllable Generation</span>
-        <span class="topic">Efficient Inference</span>
-        <span class="topic">Safe & Trustworthy Generation</span>
+    <section class="research-topic" id="3d-4d-generation">
+      <h2>3D &amp; 4D Generative Modeling</h2>
+      <div class="topic-grid">
+        <figure><div class="visual-grid four"><div><a class="figure-link" href="assets/img/research/generative/3d_view1.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/research/generative/3d_view1.jpg" width="120" height="175" alt="First RGB view of an owl figurine" loading="lazy" /></a><span class="visual-label">RGB view</span></div><div><a class="figure-link" href="assets/img/research/generative/3d_view2.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/research/generative/3d_view2.jpg" width="98" height="177" alt="Another RGB view of the owl figurine" loading="lazy" /></a><span class="visual-label">RGB view</span></div><div><a class="figure-link" href="assets/img/research/generative/3d_view3.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/research/generative/3d_view3.jpg" width="110" height="177" alt="Side view of the owl figurine" loading="lazy" /></a><span class="visual-label">RGB view</span></div><div><a class="figure-link" href="assets/img/research/generative/3d_geometry.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/research/generative/3d_geometry.jpg" width="195" height="278" alt="Untextured owl geometry" loading="lazy" /></a><span class="visual-label">Geometry</span></div></div><div class="mini-flow" aria-label="Conceptual research pipeline"><span>Input image</span> <b aria-hidden="true">→</b> <span>Multi-view diffusion</span> <b aria-hidden="true">→</b> <span>Surface reconstruction</span></div><figcaption>Illustration of multi-view appearance and 3D geometry from the laboratory presentation.</figcaption></figure>
+        <div class="topic-content">
+          <p>We study image- and text-conditioned generation of spatially consistent 3D objects from sparse observations. Our work explores multi-view latent representations, geometry-aware diffusion, surface reconstruction, and efficient generative inference.</p><p>We extend these representations into the temporal domain to model motion and generate dynamic 3D assets while preserving shape and appearance across viewpoints and time.</p><div class="related-work"><h3>Selected Publication</h3><div class="work">
+      <p class="work-title">삼중평면 잠재 토큰을 활용한 단일 영상 기반 다중 시점 생성</p>
+      <p class="work-venue">CEIC 2026</p>
+      <div class="work-links"><a class="research-link" href="publications.html">Publications</a></div>
+    </div></div>
         </div>
       </div>
+      <div class="demo-row"><figure>
+      <h3 class="demo-heading">4D mesh animation</h3>
+      <picture class="demo-player" style="--ratio: 480 / 270">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/research/generative/dynamic_mesh.jpg" />
+        <img src="assets/img/research/generative/dynamic_mesh.gif" width="480" height="270" alt="A seated toy bows forward in a generated animated mesh" loading="lazy" />
+      </picture>
+      <figcaption>AnimateAnyMesh inference example from the presentation; frame-sampled preview.</figcaption>
+    </figure><div class="demo-explainer"><p>An animated 3D mesh illustrates the goal of 4D generation: modeling object deformation and motion while preserving a coherent 3D representation.</p></div></div>
+    </section>
+
+    <section class="research-topic" id="controllable-generation">
+      <h2>Controllable Image &amp; Video Generation</h2>
+      <div class="topic-grid">
+        <figure><div class="visual-stack"><div><a class="figure-link" href="assets/img/research/generative/video_box_control.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/research/generative/video_box_control.jpg" width="1250" height="223" alt="Sequence of video frames with a spatial region specified for an object" loading="lazy" /></a><span class="visual-label">Region-conditioned video</span></div><div><a class="figure-link" href="assets/img/research/generative/video_attention.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/research/generative/video_attention.jpg" width="1250" height="417" alt="Color visualization across video frames" loading="lazy" /></a><span class="visual-label">Spatial conditioning visualization</span></div></div><figcaption>Text, spatial regions, and time-varying conditions guide image and video diffusion. Presentation illustration.</figcaption></figure>
+        <div class="topic-content">
+          <p>Our research develops methods to guide diffusion-based image and video generation with natural language, spatial regions, and motion trajectories. We focus on controllability without sacrificing temporal coherence or visual quality.</p><p>We investigate training-free attention control in modern multimodal diffusion transformers, enabling objects to follow user-specified spatial conditions without retraining the generative model.</p><div class="related-work"><h3>Selected Publication</h3><div class="work">
+      <p class="work-title">Region-Biased Attention for MM-DiT-Based Text-to-Video Object Control</p>
+      <p class="work-venue">IEEE GCCE 2026 · Excellent Poster Award (Outstanding Prize)</p>
+      <div class="work-links"><a class="research-link" href="https://ieeexplore.ieee.org/abstract/document/11819791" target="_blank" rel="noopener noreferrer">Paper</a><a class="research-link" href="https://www.veritas-a.com/news/articleView.html?idxno=640792" target="_blank" rel="noopener noreferrer">Award News</a></div>
+    </div></div>
+        </div>
+      </div>
+      <div class="demo-row"><figure>
+      <h3 class="demo-heading">Region-guided object motion</h3>
+      <picture class="demo-player" style="--ratio: 448 / 298">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/research/generative/video_object.jpg" />
+        <img src="assets/img/research/generative/video_object.gif" width="448" height="298" alt="An animal moving through a natural scene" loading="lazy" />
+      </picture>
+      <figcaption>Box-conditioned video example from the presentation.</figcaption>
+    </figure><figure>
+      <h3 class="demo-heading">Region-guided motion in a night scene</h3>
+      <picture class="demo-player" style="--ratio: 352 / 234">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/research/generative/video_moon.jpg" />
+        <img src="assets/img/research/generative/video_moon.gif" width="352" height="234" alt="A moon over an ocean in a night scene" loading="lazy" />
+      </picture>
+      <figcaption>Box-conditioned video example from the presentation.</figcaption>
+    </figure></div><p class="demo-note">Animated previews are frame-sampled to reduce file size.</p>
+    </section>
+
+    <section class="research-topic" id="gaussian-view-synthesis">
+      <h2>Gaussian Dynamic View Synthesis</h2>
+      <div class="topic-grid">
+        <figure><div class="visual-grid"><div><a class="figure-link" href="assets/img/research/generative/gaussian_motion.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/research/generative/gaussian_motion.jpg" width="337" height="218" alt="A dynamic subject represented as Gaussians at several time steps" loading="lazy" /></a><span class="visual-label">Time-varying Gaussian representation</span></div><div><a class="figure-link" href="assets/img/research/generative/gaussian_view.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/img/research/generative/gaussian_view.jpg" width="1000" height="660" alt="Gaussian scene illustrated from multiple camera viewpoints" loading="lazy" /></a><span class="visual-label">Novel-view rendering</span></div></div><figcaption>Conceptual illustration of time-dependent Gaussian scene representations and novel-view rendering.</figcaption></figure>
+        <div class="topic-content">
+          <p>We explore dynamic scene representations built on 3D and 4D Gaussian primitives, with the goal of reconstructing moving scenes and synthesizing novel viewpoints.</p><p>Our interests include spatiotemporal geometry, motion-aware scene modeling, and computationally efficient rendering of dynamic environments.</p>
+        </div>
+      </div>
+      <div class="demo-row"><figure>
+      <h3 class="demo-heading">Dynamic novel-view synthesis demo</h3>
+      <video class="demo-player" style="--ratio: 960 / 420" controls playsinline preload="none" poster="assets/img/research/generative/gaussian_demo.jpg" aria-label="Dynamic novel-view synthesis demo">
+        <source src="assets/img/research/generative/gaussian_demo.mp4" type="video/mp4" />
+        <a href="assets/img/research/generative/gaussian_demo.mp4">View demonstration video</a>
+      </video>
+      <figcaption>Spacetime Gaussians model inference example from the presentation. Source playback is marked as slow motion.</figcaption>
+    </figure><div class="demo-explainer"><p>The example contrasts a fixed novel camera with a moving novel camera as the underlying scene evolves. It illustrates the relationship between viewpoint changes and temporal dynamics.</p></div></div>
+    </section>
+
+    <section class="research-topic" id="image-restoration">
+      <h2>Diffusion-Based Image Restoration</h2>
+      <div class="topic-grid">
+        <figure><a class="figure-link" href="assets/img/code/hazecdg.png" target="_blank" rel="noopener noreferrer"><img src="assets/img/code/hazecdg.png" alt="HazeCDG paper figure showing counter-degradation guidance" loading="lazy" /></a><figcaption>HazeCDG: counter-degradation guidance for diffusion dehazing. Figure from the preprint.</figcaption></figure>
+        <div class="topic-content">
+          <p>We investigate diffusion-based restoration techniques for recovering high-quality visual information from degraded observations. Our research emphasizes degradation-aware guidance, training-free adaptation, and efficient inference under real-world corruption.</p><p>HazeCDG explores how a learned degradation model can be reused as counter-degradation guidance during diffusion-based image dehazing.</p><div class="related-work"><h3>Selected Publication</h3><div class="work">
+      <p class="work-title">Reusing Learned Degradation Models via Counter-Degradation Guidance for Diffusion Dehazing</p>
+      <p class="work-venue">arXiv preprint, 2026</p>
+      <div class="work-links"><a class="research-link" href="https://arxiv.org/abs/2612.28660" target="_blank" rel="noopener noreferrer">Paper</a><a class="research-link" href="https://github.com/KU-AIVS/HAZECDG" target="_blank" rel="noopener noreferrer">Code</a></div>
+    </div></div>
+        </div>
+      </div>
+      
     </section>
   </main>
 
