@@ -4,6 +4,46 @@
 
 globalThis.AIVS_NEWS = [
    /* 2026.12.23 update */ 
+  {
+    "date": "2026.12",
+    "category": "Preprint",
+    "title": "HazeCDG released on arXiv",
+    "highlight": false,
+    "paperTitle": "Reusing Learned Degradation Models via Counter-Degradation Guidance for Diffusion Dehazing",
+    "venue": "arXiv:2612.28660 (2026)",
+    "body": "AIVS Lab introduces HazeCDG, a training-free diffusion dehazing framework that reuses a learned degradation model to guide image restoration at inference time without retraining the restoration model.",
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://arxiv.org/abs/2612.28660"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/KU-AIVS/HAZECDG"
+      }
+    ]
+  },
+  {
+    "date": "2026.12",
+    "category": "Preprint",
+    "title": "SIFT-VLA released on arXiv",
+    "highlight": false,
+    "paperTitle": "SIFT-VLA: Attention-Map-Free Relevance-Diversity Pruning for FlashAttention-Compatible Vision-Language-Action Inference",
+    "venue": "arXiv:2612.23894 (2026)",
+    "body": "AIVS Lab introduces SIFT-VLA, a training-free visual-token pruning framework that selects instruction-relevant and diverse visual tokens without attention-map extraction, enabling efficient VLA inference compatible with FlashAttention.",
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://arxiv.org/abs/2612.23894"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/KU-AIVS/SIFT-VLA"
+      }
+    ]
+  },
+
+   
       {
   "date": "2026.12",
   "category": "Project",
